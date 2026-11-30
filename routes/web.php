@@ -44,12 +44,13 @@ Route::middleware(['auth', 'role:Super Admin'])
     });
 
 Route::get('/debug-session', function () {
+    session()->put('debug_test', 'session_working');
+
     return [
         'session_driver' => config('session.driver'),
-        'session_path' => storage_path('framework/sessions'),
-        'session_path_exists' => is_dir(storage_path('framework/sessions')),
-        'session_path_writable' => is_writable(storage_path('framework/sessions')),
+        'session_write' => session()->put('debug_test', 'session_working'),
+        'session_read' => session()->get('debug_test'),
+        'session_id' => session()->getId(),
     ];
 });
-
 require __DIR__ . '/auth.php';
