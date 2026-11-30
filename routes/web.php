@@ -48,7 +48,7 @@ Route::middleware(['auth', 'role:Super Admin'])
 Route::get('/test', function () {
 
 
-    return view('employees.index');
+    return view('admin.employees.index');
 });
 Route::get('/hello-test', function () {
     return 'Hello World';
