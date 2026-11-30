@@ -1,4 +1,4 @@
-<?php                                                                       
+<?php
 
 use App\Http\Controllers\AdminPermissionController;
 use App\Http\Controllers\ProfileController;
@@ -41,8 +41,15 @@ Route::middleware(['auth', 'role:Super Admin'])
         Route::resource('permissions', AdminPermissionController::class)->except(['show']);
         Route::resource('users', AdminUserController::class)->except(['show']);
         Route::resource('employees', EmployeeController::class)->except(['show']);
-       
-        
     });
+
+Route::get('/debug-session', function () {
+    return [
+        'session_driver' => config('session.driver'),
+        'session_path' => storage_path('framework/sessions'),
+        'session_path_exists' => is_dir(storage_path('framework/sessions')),
+        'session_path_writable' => is_writable(storage_path('framework/sessions')),
+    ];
+});
 
 require __DIR__ . '/auth.php';
