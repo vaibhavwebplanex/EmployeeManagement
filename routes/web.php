@@ -21,9 +21,7 @@ use App\Http\Controllers\EmployeeController;
 Route::get('/', function () {
     return view('welcome');
 });
-Route::get('/dashboard1', function () {
-    return 'Laravel Public Route Working!';
-});
+
 Route::get('/dashboard', function () {
     return view('dashboard.index');
 })->middleware(['auth', 'verified'])->name('dashboard');
@@ -50,7 +48,7 @@ Route::get('/test', function () {
 
     return view('admin.employees.index');
 });
-Route::get('/hello-test', function () {
-    return 'Hello World';
+Route::get('/blade-test', function () {
+    return view('hello-test');
 });
 require __DIR__ . '/auth.php';
