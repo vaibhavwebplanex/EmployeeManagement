@@ -22,7 +22,7 @@ Route::get('/', function () {
     return view('welcome');
 });
 Route::get('/dashboard1', function () {
-    return view('dashboard.index');
+    return 'Laravel Public Route Working!';
 });
 Route::get('/dashboard', function () {
     return view('dashboard.index');
