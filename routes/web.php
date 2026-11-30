@@ -48,7 +48,6 @@ Route::get('/debug-session', function () {
 
     return [
         'session_driver' => config('session.driver'),
-        'session_write' => session()->put('debug_test', 'session_working'),
         'session_read' => session()->get('debug_test'),
         'session_id' => session()->getId(),
     ];
