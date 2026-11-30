@@ -21,7 +21,9 @@ use App\Http\Controllers\EmployeeController;
 Route::get('/', function () {
     return view('welcome');
 });
-
+Route::get('/dashboard1', function () {
+    return view('dashboard.index');
+});
 Route::get('/dashboard', function () {
     return view('dashboard.index');
 })->middleware(['auth', 'verified'])->name('dashboard');
