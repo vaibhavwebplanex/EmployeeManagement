@@ -7,6 +7,7 @@ use App\Http\Controllers\AdminRoleController;
 use App\Http\Controllers\AdminUserController;
 use App\Http\Controllers\EmployeeController;
 use App\Models\User;
+use Illuminate\Support\Facades\DB;
 
 /*
 |--------------------------------------------------------------------------
@@ -46,14 +47,17 @@ Route::middleware(['auth', 'role:Super Admin'])
 
 Route::get('/test', function () {
 
-    $user = User::first();
+    try {
+        DB::connection()->getPdo();
 
-    if (!$user) {
-        return 'No user found in database';
+        return 'Database Connected Successfully';
+    } catch (\Throwable $e) {
+
+        return response($e->getMessage(), 500);
     }
-
-    return $user->email;
 });
+
+
 Route::get('/blade-test', function () {
     return view('hello-test');
 });
