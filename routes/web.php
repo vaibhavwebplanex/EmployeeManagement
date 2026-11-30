@@ -47,8 +47,8 @@ Route::middleware(['auth', 'role:Super Admin'])
         
     });
 
-Route::get('/ ', function () {
-    session()->put('debug_test', 'session_working');
+Route::get('/test', function () {
+    
 
     return view('employees.index');
 });
