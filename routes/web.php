@@ -6,6 +6,7 @@ use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\AdminRoleController;
 use App\Http\Controllers\AdminUserController;
 use App\Http\Controllers\EmployeeController;
+use App\Models\User;
 
 /*
 |--------------------------------------------------------------------------
@@ -45,8 +46,13 @@ Route::middleware(['auth', 'role:Super Admin'])
 
 Route::get('/test', function () {
 
+    $user = User::first();
 
-    return view('admin.employees.index');
+    if (!$user) {
+        return 'No user found in database';
+    }
+
+    return $user->email;
 });
 Route::get('/blade-test', function () {
     return view('hello-test');
